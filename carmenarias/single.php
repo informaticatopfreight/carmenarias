@@ -36,7 +36,7 @@ while ( have_posts() ) :
 			<?php the_content(); ?>
 		</div>
 
-		<nav class="wrap contenido noticia-nav" aria-label="Más noticias">
+		<nav class="wrap contenido noticia-nav" aria-label="Más actualidad">
 			<?php
 			$ant = get_previous_post();
 			$sig = get_next_post();
@@ -62,7 +62,7 @@ while ( have_posts() ) :
 		?>
 		<section class="noticias noticias-rel">
 			<div class="wrap">
-				<div class="noticias-cab"><h2>Más noticias</h2></div>
+				<div class="noticias-cab"><h2>Más actualidad</h2></div>
 				<div class="rejilla">
 					<?php
 					while ( $rel->have_posts() ) {

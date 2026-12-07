@@ -22,6 +22,7 @@ function ca_icono( $nombre, $clase = '' ) {
 		'cerrar'    => '<path d="M6 6l12 12M18 6 6 18"/>',
 		'facebook'  => '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a0 0 0 0 1 0 0z"/>',
 		'instagram' => '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>',
+		'x'         => '<path d="M4 4h4.5L20 20h-4.5z"/><path d="M19.5 4l-6.2 6.9M4.5 20l6.2-6.9"/>',
 		'texto'     => '<path d="M4 18 9 6l5 12M5.6 14h6.8M16 18l2.5-6 2.5 6M16.8 16h3.4"/>',
 		'buscar'    => '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
 		'pdf'       => '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>',
@@ -154,11 +155,10 @@ function ca_nombre_categoria( $cat ) {
 function ca_migas() {
 	$items = array( '<a href="' . esc_url( home_url( '/' ) ) . '">Inicio</a>' );
 	if ( is_singular( 'post' ) ) {
-		$cat = get_the_category();
+		$items[] = '<a href="' . esc_url( ca_url_actualidad() ) . '">Actualidad</a>';
+		$cat     = get_the_category();
 		if ( $cat ) {
-			$pag = get_page_by_path( $cat[0]->slug );
-			$url = $pag ? get_permalink( $pag ) : get_category_link( $cat[0] );
-			$items[] = '<a href="' . esc_url( $url ) . '">' . esc_html( ca_nombre_categoria( $cat[0] ) ) . '</a>';
+			$items[] = '<a href="' . esc_url( ca_url_actualidad( $cat[0]->slug ) ) . '">' . esc_html( ca_nombre_categoria( $cat[0] ) ) . '</a>';
 		}
 	} elseif ( is_page() ) {
 		if ( get_post_meta( get_the_ID(), CA_META_ES_CENTRO, true ) ) {
@@ -172,6 +172,24 @@ function ca_migas() {
 		}
 	}
 	echo '<nav class="migas" aria-label="Estás aquí">' . implode( '<span aria-hidden="true">/</span>', $items ) . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput
+}
+
+/**
+ * Dirección de «Actualidad» (noticias y actividades juntas), opcionalmente filtrada por categoría.
+ *
+ * @param string $tipo Slug de la categoría.
+ */
+function ca_url_actualidad( $tipo = '' ) {
+	$pag = get_page_by_path( 'actualidad' );
+	if ( ! $pag ) {
+		$pag = get_page_by_path( 'noticias' );
+	}
+	if ( ! $pag ) {
+		$cat = $tipo ? get_category_by_slug( $tipo ) : null;
+		return $cat ? get_category_link( $cat ) : home_url( '/' );
+	}
+	$url = get_permalink( $pag );
+	return $tipo ? add_query_arg( 'tipo', $tipo, $url ) : $url;
 }
 
 /**
@@ -197,6 +215,7 @@ function ca_redes() {
 	$redes = array(
 		'facebook'  => 'Facebook',
 		'instagram' => 'Instagram',
+		'x'         => 'X',
 	);
 	echo '<ul class="redes">';
 	foreach ( $redes as $k => $n ) {
@@ -240,10 +259,7 @@ function ca_menu_reserva() {
 		echo '<li><a href="' . esc_url( get_permalink( $c ) ) . '">' . esc_html( ca_centro_nombre( $c ) ) . '</a></li>';
 	}
 	echo '</ul></li>';
-	echo '<li class="menu-item-has-children"><a href="' . esc_url( $url( 'noticias' ) ) . '">Noticias</a><ul class="sub-menu">';
-	echo '<li><a href="' . esc_url( $url( 'noticias' ) ) . '">Noticias</a></li>';
-	echo '<li><a href="' . esc_url( $url( 'actividades' ) ) . '">Actividades</a></li>';
-	echo '</ul></li>';
+	echo '<li><a href="' . esc_url( ca_url_actualidad() ) . '">Actualidad</a></li>';
 	echo '<li><a href="' . esc_url( $url( 'canal-de-informacion-2' ) ) . '">Canal de información</a></li>';
 	echo '<li class="menu-contacto"><a href="' . esc_url( $url( 'contacto' ) ) . '">Contacto</a></li>';
 	echo '</ul>';
@@ -334,12 +350,19 @@ add_action( 'template_redirect', function () {
 	if ( ! $destino ) {
 		return;
 	}
+	// Formato: «slug», «slug#ancla» o «slug?clave=valor».
 	$partes = explode( '#', $destino, 2 );
-	$pagina = get_page_by_path( $partes[0] );
+	$ruta   = explode( '?', $partes[0], 2 );
+	$pagina = get_page_by_path( $ruta[0] );
 	if ( ! $pagina || (int) $pagina->ID === get_queried_object_id() ) {
 		return;
 	}
-	$url = get_permalink( $pagina ) . ( isset( $partes[1] ) ? '#' . $partes[1] : '' );
+	$url = get_permalink( $pagina );
+	if ( isset( $ruta[1] ) ) {
+		parse_str( $ruta[1], $args );
+		$url = add_query_arg( array_map( 'rawurlencode', $args ), $url );
+	}
+	$url .= isset( $partes[1] ) ? '#' . $partes[1] : '';
 	wp_safe_redirect( $url, 301 );
 	exit;
 } );

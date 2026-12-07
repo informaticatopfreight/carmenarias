@@ -20,6 +20,7 @@ function ca_opciones_por_defecto() {
 		'mapa'          => 'https://www.google.com/maps/search/?api=1&query=C%2F+Bonillo+106%2C+13630+Socu%C3%A9llamos',
 		'facebook'      => 'https://www.facebook.com/profile.php?id=100066497388569',
 		'instagram'     => 'https://www.instagram.com/fundacioncarmenarias/',
+		'x'             => 'https://x.com/FundacionC29180',
 
 		'hero_antetitulo' => 'Complejo Residencial “Ntra. Sra. del Carmen” · Socuéllamos',
 		'hero_linea_1'  => 'Nos gusta',
@@ -113,6 +114,7 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wpc ) {
 			'mapa'        => array( 'Enlace a Google Maps', 'url' ),
 			'facebook'    => array( 'Facebook', 'url' ),
 			'instagram'   => array( 'Instagram', 'url' ),
+			'x'           => array( 'X (Twitter)', 'url' ),
 		) ),
 		'ca_portada'  => array( 'Portada', array(
 			'hero_antetitulo' => array( 'Antetítulo', 'text' ),

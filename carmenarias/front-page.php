@@ -4,7 +4,7 @@
  *
  * Todo el texto se edita en Apariencia → Personalizar → Fundación Carmen Arias.
  * Los centros salen de las páginas marcadas como «Centro de la Fundación».
- * Las noticias son las 3 últimas entradas publicadas.
+ * «Actualidad» muestra las 3 últimas entradas (noticias y actividades).
  *
  * @package carmenarias
  */
@@ -15,7 +15,6 @@ get_header();
 
 $centros_pag = get_page_by_path( 'servicios' );
 $contacto    = get_page_by_path( 'contacto' );
-$noticias    = get_page_by_path( 'noticias' );
 $frases      = ca_opt_lineas( 'marquesina' );
 ?>
 
@@ -153,8 +152,8 @@ if ( $ultimas->have_posts() ) :
 <section class="noticias">
 	<div class="wrap">
 		<div class="noticias-cab reveal">
-			<h2>Últimas noticias</h2>
-			<a class="btn btn-borde" href="<?php echo esc_url( $noticias ? get_permalink( $noticias ) : home_url( '/' ) ); ?>">Ver todas</a>
+			<h2>Actualidad</h2>
+			<a class="btn btn-borde" href="<?php echo esc_url( ca_url_actualidad() ); ?>">Ver todo</a>
 		</div>
 		<div class="rejilla">
 			<?php

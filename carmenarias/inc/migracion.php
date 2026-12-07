@@ -150,7 +150,7 @@ function ca_migracion_ejecutar( $datos, $opciones ) {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $inicio_id );
 		// Las noticias se listan con su propia plantilla, no hace falta «página de entradas».
-		if ( (int) get_option( 'page_for_posts' ) === (int) ( get_page_by_path( 'noticias' )->ID ?? 0 ) ) {
+		if ( in_array( (int) get_option( 'page_for_posts' ), array( (int) ( get_page_by_path( 'noticias' )->ID ?? 0 ), (int) ( get_page_by_path( 'actualidad' )->ID ?? 0 ) ), true ) ) {
 			update_option( 'page_for_posts', 0 );
 		}
 		$log[] = 'La página «Inicio» es la portada.';
@@ -274,9 +274,7 @@ function ca_migracion_menus() {
 	foreach ( ca_centros_sin_cache() as $c ) {
 		$add( $menu, $c->ID, $cen, get_post_meta( $c->ID, CA_META_NOMBRE, true ) );
 	}
-	$not = $add( $menu, $pid( 'noticias' ), 0, 'Noticias' );
-	$add( $menu, $pid( 'noticias' ), $not, 'Noticias' );
-	$add( $menu, $pid( 'actividades' ), $not, 'Actividades' );
+	$add( $menu, $pid( 'actualidad' ), 0, 'Actualidad' );
 	$add( $menu, $pid( 'canal-de-informacion-2' ), 0, 'Canal de información' );
 	$add( $menu, $pid( 'contacto' ), 0, 'Contacto', 'menu-contacto' );
 

@@ -183,7 +183,19 @@ p { margin: 0 0 1em; }
 .btn-menu[aria-expanded="true"] .abrir { display: none; }
 .btn-menu[aria-expanded="true"] .cerrar { display: block; }
 
-@media (max-width: 1080px) {
+/* Pantallas medianas: el menú completo sigue visible, en una segunda fila bajo el logo */
+@media (min-width: 721px) and (max-width: 1180px) {
+	.nav { flex-wrap: wrap; justify-content: center; row-gap: .2rem; padding-block: .45rem .4rem; }
+	.logo-img, .cabecera-sitio.con-sombra .logo-img { height: 48px; }
+	.menu-principal { flex-basis: 100%; }
+	.menu-principal .menu { justify-content: center; flex-wrap: wrap; gap: .1rem; }
+	.menu-principal .menu > li > a { padding: .45em .6em; font-size: .94rem; }
+	.menu-principal .menu > li.menu-contacto > a, .menu-principal .menu > li.boton > a { margin-left: .2rem; }
+	.menu-principal .menu > li:last-child .sub-menu,
+	.menu-principal .menu > li:nth-last-child(2) .sub-menu { left: auto; right: 0; }
+}
+
+@media (max-width: 720px) {
 	/* backdrop-filter haría que el panel fijo se posicione respecto a la cabecera */
 	.cabecera-sitio { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--cal); }
 	.btn-menu { display: inline-flex; }

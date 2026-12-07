@@ -19,8 +19,8 @@ if ( is_search() ) {
 	$titulo = wp_strip_all_tags( get_the_archive_title() );
 	$sub    = '';
 } else {
-	$titulo = 'Noticias';
-	$sub    = 'El día a día de la Fundación: celebraciones, talleres, salidas y novedades.';
+	$titulo = 'Actualidad';
+	$sub    = 'Noticias y actividades: el día a día de la Fundación.';
 }
 
 ca_cabecera( array(
