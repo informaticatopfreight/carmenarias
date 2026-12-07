@@ -119,11 +119,9 @@ add_action( 'save_post', function ( $id ) {
 function ca_tarjeta( $post = null ) {
 	$post = get_post( $post );
 	$img  = ca_imagen_entrada( $post, 'medium_large', array( 'alt' => '', 'sizes' => '(max-width: 620px) 100vw, (max-width: 960px) 50vw, 380px' ) );
-	$cat  = get_the_category( $post->ID );
 	?>
 	<a class="tarjeta reveal" href="<?php echo esc_url( get_permalink( $post ) ); ?>">
 		<div class="tarjeta-img<?php echo $img ? '' : ' sin-imagen'; ?>">
-			<?php if ( $cat ) : ?><span class="etiqueta"><?php echo esc_html( ca_nombre_categoria( $cat[0] ) ); ?></span><?php endif; ?>
 			<?php
 			if ( $img ) {
 				echo $img; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -156,10 +154,6 @@ function ca_migas() {
 	$items = array( '<a href="' . esc_url( home_url( '/' ) ) . '">Inicio</a>' );
 	if ( is_singular( 'post' ) ) {
 		$items[] = '<a href="' . esc_url( ca_url_actualidad() ) . '">Actualidad</a>';
-		$cat     = get_the_category();
-		if ( $cat ) {
-			$items[] = '<a href="' . esc_url( ca_url_actualidad( $cat[0]->slug ) ) . '">' . esc_html( ca_nombre_categoria( $cat[0] ) ) . '</a>';
-		}
 	} elseif ( is_page() ) {
 		if ( get_post_meta( get_the_ID(), CA_META_ES_CENTRO, true ) ) {
 			$serv = get_page_by_path( 'servicios' );
@@ -175,21 +169,14 @@ function ca_migas() {
 }
 
 /**
- * Dirección de «Actualidad» (noticias y actividades juntas), opcionalmente filtrada por categoría.
- *
- * @param string $tipo Slug de la categoría.
+ * Dirección de «Actualidad» (todas las entradas juntas, sin distinguir categorías).
  */
-function ca_url_actualidad( $tipo = '' ) {
+function ca_url_actualidad() {
 	$pag = get_page_by_path( 'actualidad' );
 	if ( ! $pag ) {
 		$pag = get_page_by_path( 'noticias' );
 	}
-	if ( ! $pag ) {
-		$cat = $tipo ? get_category_by_slug( $tipo ) : null;
-		return $cat ? get_category_link( $cat ) : home_url( '/' );
-	}
-	$url = get_permalink( $pag );
-	return $tipo ? add_query_arg( 'tipo', $tipo, $url ) : $url;
+	return $pag ? get_permalink( $pag ) : home_url( '/' );
 }
 
 /**

@@ -40,7 +40,7 @@
   "plantilla": "page-templates/listado.php",
   "contenido": "",
   "categoria": "noticias",
-  "redirige": "actualidad?tipo=noticias"
+  "redirige": "actualidad"
  },
  {
   "id": 254856,
@@ -148,7 +148,7 @@
   "plantilla": "page-templates/listado.php",
   "contenido": "",
   "categoria": "actividades",
-  "redirige": "actualidad?tipo=actividades"
+  "redirige": "actualidad"
  },
  {
   "id": 288,
@@ -253,7 +253,7 @@
   "id": 0,
   "slug": "actualidad",
   "titulo": "Actualidad",
-  "subtitulo": "Noticias y actividades: el día a día de la Fundación.",
+  "subtitulo": "El día a día de la Fundación: celebraciones, talleres, salidas y novedades.",
   "plantilla": "page-templates/listado.php",
   "contenido": ""
  }

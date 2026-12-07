@@ -751,8 +751,8 @@ REDIRECCIONES = {
     "vision": "sector-solidario#vision",
     "valores": "sector-solidario#valores",
     "canal-de-informacion": "canal-de-informacion-2",
-    "noticias": "actualidad?tipo=noticias",
-    "actividades": "actualidad?tipo=actividades",
+    "noticias": "actualidad",
+    "actividades": "actualidad",
 }
 
 
@@ -804,7 +804,7 @@ def main(src, dst, medios=None):
     # Noticias y Actividades se agrupan en una sola página.
     result.append({
         "id": 0, "slug": "actualidad", "titulo": "Actualidad",
-        "subtitulo": "Noticias y actividades: el día a día de la Fundación.",
+        "subtitulo": "El día a día de la Fundación: celebraciones, talleres, salidas y novedades.",
         "plantilla": "page-templates/listado.php", "contenido": "",
     })
     json.dump(result, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

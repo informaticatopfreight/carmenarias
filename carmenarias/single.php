@@ -11,7 +11,6 @@ get_header();
 
 while ( have_posts() ) :
 	the_post();
-	$cats = get_the_category();
 	?>
 	<article <?php post_class( 'noticia' ); ?>>
 		<header class="cabecera-pagina cabecera-noticia">
@@ -19,7 +18,6 @@ while ( have_posts() ) :
 				<div class="cabecera-texto">
 					<?php ca_migas(); ?>
 					<p class="antetitulo">
-						<?php echo $cats ? esc_html( ca_nombre_categoria( $cats[0] ) ) . ' · ' : ''; ?>
 						<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'j \d\e F \d\e Y' ) ); ?></time>
 					</p>
 					<h1 class="titulo-animado"><?php the_title(); ?></h1>
@@ -54,7 +52,6 @@ while ( have_posts() ) :
 	$rel = new WP_Query( array(
 		'posts_per_page'      => 3,
 		'post__not_in'        => array( get_the_ID() ),
-		'category__in'        => wp_list_pluck( $cats, 'term_id' ),
 		'ignore_sticky_posts' => true,
 		'no_found_rows'       => true,
 	) );
