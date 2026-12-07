@@ -98,3 +98,27 @@ add_filter( 'shortcode_atts_gallery', function ( $out ) {
 	return $out;
 } );
 add_filter( 'use_default_gallery_style', '__return_false' );
+
+/**
+ * Icono de la pestaña del navegador. Si en Apariencia → Personalizar → Identidad del sitio
+ * hay un «Icono del sitio», WordPress pone ese; si no, el tema pone el de la Fundación
+ * (así nunca sale el de WordPress).
+ */
+add_action( 'wp_head', 'ca_icono_reserva', 99 );
+add_action( 'admin_head', 'ca_icono_reserva' );
+add_action( 'login_head', 'ca_icono_reserva' );
+function ca_icono_reserva() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$url = CA_URI . '/assets/img/icono.png';
+	printf( '<link rel="icon" href="%1$s" type="image/png" sizes="512x512">' . "\n" . '<link rel="apple-touch-icon" href="%1$s">' . "\n", esc_url( $url ) );
+}
+
+// Las peticiones directas a /favicon.ico tampoco deben devolver el logo de WordPress.
+add_action( 'do_faviconico', function () {
+	if ( ! has_site_icon() ) {
+		wp_safe_redirect( CA_URI . '/assets/img/icono.png', 301 );
+		exit;
+	}
+} );
